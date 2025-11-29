@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Para mi princesa</title>
+  
+  <meta name="google-adsense-account" content="ca-pub-4704501585981299">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+ <style>
+/* --- Lluvia de pétalos --- */
+.petalo {
+    position: fixed;
+    top: -100px;
+    pointer-events: none;
+    user-select: none;
+    animation: caer linear forwards;
+    z-index: 9999;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+
+<style>
+	@import url(https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap);
+
+*,
+::before,
+::after {
+	box-sizing: border-box;
+}
+body  {
+	font-family: "Mv Boli", sans-serif;
+	background: linear-gradient(to bottom right, #e9b1f5, #f8dede, #f0baf6);
+	color: #676565;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
+	margin: 0;
+	padding: 1rem;
+	margin-top: 50px;
+	overflow: hidden;
+	-webkit-tap-highlight-color: transparent;
+  }
+.envelope {
+	--duration: 1000ms;
+
+	--shadow-width: calc(var(--envelope-width) * 0.85);
+	--shadow-blur: 15px;
+
+	--envelope-width: 300px;
+	--envelope-height: 175px;
+	--envelope-clr-bg: #d9a3f9;
+	--envelope-clr-bg-side: #d28cfa;
+	--envelope-clr-bg-bottom: #d79bfa;
+	--envelope-clr-bg-top: #ca75fc;
+	--envelope-clr-txt: #353333;
+
+	/*--envelope-transform: rotateY(0deg);*/
+	--envelope-transform-hover: rotateY(180deg);
+	--evelope-rotate-delay: calc(var(--duration) / 3);
+	--evelope-rotate-delay-hover: 0ms;
+
+	--letter-clr-bg: #f1e2fb;
+	--letter-clr-text: hsl(275, 100%, 80%);
+	--letter-font-size: 1rem;
+	--letter-delay: 0ms;
+	--letter-delay-hover: calc(
+		var(--duration) * 1.30
+	); /* delay before revealing card */
+
+	--letter-height: calc(var(--envelope-height) - 5em);
+	--letter-height-hover: calc(var(--envelope-height) *2);
+
+	--fold-rotate: rotateX(0deg);
+	/*--fold-zindex: 10;*/
+	--fold-zindex-hover: 0;
+	--fold-rotate-hover: rotateX(180deg);
+	--fold-delay: calc(var(--duration) / -2); /* delay before opening top section */
+	--fold-delay-hover: calc(var(--duration) * .5);
+
+	--front-font-size: 3rem;
+	--snowman-width: 50px;
+	--bells-width: 30px;
+
+	position: relative;
+	height: var(--envelope-height);
+	width: var(--envelope-width);
+	perspective: 1000px;
+	cursor: pointer;
+}
+
+@media (min-width: 800px) {
+	.envelope {
+		--envelope-width: 600px;
+		--envelope-height: 350px;
+		--letter-font-size: 1.6rem;
+		--snowman-width: 130px;
+		--bells-width: 60px;
+		--front-font-size: 1.25rem;
+	}
+}
+/* shadow */
+.envelope::after {
+	content: "";
+	position: absolute;
+	top: 110%;
+	left: 50%;
+	width: var(--shadow-width);
+	height: 40px;
+	transition: var(--duration) ease-in-out;
+	transition-delay: var(--evelope-rotate-delay);
+	transform: var(--shadow-transform);
+	translate: -50% 0;
+	border-radius: 50%;
+	background: rgba(233, 155, 255, 0.4);
+	filter: blur(var(--shadow-blur));
+}
+
+.envelope:hover {
+	--envelope-transform: var(--envelope-transform-hover, 0deg);
+	--evelope-rotate-delay: var(--evelope-rotate-delay-hover);
+	--shadow-transform: rotateY(180deg);
+	--fold-rotate: var(--fold-rotate-hover);
+	--fold-delay: var(--fold-delay-hover);
+	--fold-zindex: var(--fold-zindex-hover);
+	--letter-height: var(--letter-height-hover);
+	--letter-delay: var(--letter-delay-hover);
+}
+
+.envelope-inner {
+	position: relative;
+	width: 100%;
+	height: 100%;
+
+	transition: var(--duration) ease-in-out;
+	transition-delay: var(--evelope-rotate-delay);
+	transform-style: preserve-3d;
+	transform: var(--envelope-transform);
+	display: grid;
+}
+
+.envelope-front,
+.envelope-back {
+	position: relative;
+	grid-area: 1/1;
+	width: 100%;
+	height: 100%;
+	background-color: var(--envelope-clr-bg);
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+	perspective: 1000px;
+	isolation: isolate;
+}
+
+.envelope-front {
+	color: var(--envelope-clr-txt);
+	display: grid;
+	place-content: center;
+}
+.envelope-front .postage-stamp {
+	position: absolute;
+	top: 1em;
+	right: 0.5em;
+	width: 15%;
+}
+.envelope-front .address {
+	text-align: left;
+	font-size: var(--front-font-size);
+}
+.envelope-front .address > p > span:first-child {
+	font-family: system-ui;
+	font-weight: 400;
+}
+.envelope-front .address > p > span:last-of-type {
+	font-weight: 800;
+}
+
+.envelope-back {
+	/* start with back rotated*/
+	transform: rotateY(180deg);
+}
+/* back folds */
+.envelope-back::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	background-image: conic-gradient(
+		transparent 60deg,
+		var(--envelope-clr-bg-side) 60deg 120deg,
+		var(--envelope-clr-bg-bottom) 120deg 240deg,
+		var(--envelope-clr-bg-side) 240deg 300deg,
+		transparent 300deg
+	);
+}
+/* top fold which folds up on hover */
+.envelope-back .top-fold {
+	position: absolute;
+	inset: 0;
+	z-index: var(--fold-zindex, 10);
+	background-color: var(--envelope-clr-bg-top);
+	clip-path: polygon(0% 0%, 50% 60%, 100% 0%);
+
+	transform: var(--fold-rotate);
+	transform-origin: top;
+	transition: var(--duration) ease-in-out;
+	transition-delay: var(--fold-delay);
+}
+
+.letter {
+	position: absolute;
+	bottom: 5px;
+	left: 50%;
+	width: 95%;
+	height: var(--letter-height);
+	font-size: var(50);
+	transform: translateX(-50%);
+	background: var(--letter-clr-bg);
+	z-index: 2;
+	padding: 1em 3em;
+	display: flex;
+	flex-direction: column;
+	gap: .5rem;
+	align-items: center;
+	text-align: center;
+	transition: var(--duration) ease-out;
+	transition-delay: var(--letter-delay);
+	overflow: hidden;
+}
+.letter > svg.snowman {
+	width: var(--snowman-width);
+}
+.letter svg.bells {
+	width: var(--bells-width);
+	color: rgb(255, 3, 150);
+}
+.letter p {
+	margin: 0;
+	font-weight: bold;
+	width: 32ch;
+	color: var(--letter-clr-text);
+}
+.custom-image {
+    width: 100px;
+    height: 50px;
+    object-fit: contain; 
+}
+
+.custom-image2 {
+    width: 1000px;
+    height: 215px;
+    object-fit: contain; 
+}
+
+.highlight {
+    display: block; 
+    margin-top: 8px; 
+    font-size: 1rem;  
+    font-weight: bold; 
+}
+
+</style>
+<div class="envelope">
+
+	<div class="envelope-inner">
+
+		<div class="envelope-front">
+
+			<div class="postage-stamp ">
+				<svg fill="currentColor" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox=" 0 0 300 500" xml:space="preserve">
+					<image href="https://img1.picmix.com/output/stamp/normal/8/4/6/1/401648_bd28f.png" />
+				</svg>
+			</div>
+
+			<div class="address">
+				<span class=>Para: <span class=>Mi princesa</span></p>
+				<span>De:</span> <span>Tu chicuelito</span></p>
+                <span class=>Feliz <span class=>6 meses <span class=>mi princesa bella 🥰💖</span> </p>
+			</div>
+
+		</div>
+
+		<div class="envelope-back">
+			<div class="top-fold"></div>
+
+			<div class="letter">
+
+				
+				
+			
+				<p>Seis meses contigo han sido un viaje hermoso
+                    <span class="highlight">Formar parte de ti y de tu vida</span>
+                     <span class="highlight"> es lo más hermoso que me ha pasado
+                    <span class="highlight">Poder compartir mis días contigo me llenan</span>
+                    <span class="highlight">de alegría de calma y de tanta ilusión</span>
+                     <span class="highlight">Te agradezco por ser mi compañia, mi fuerza</span>
+                      <span class="highlight">mi razón de ser y de sonreir</span>
+                       <span class="highlight">Te amo 💕</span>
+                </span> </p>
+			  
+				
+				<img src="https://cdn-icons-png.flaticon.com/256/7039/7039059.png" alt="love2" class="custom-image2">
+			
+			</div>
+			
+		</div>
+	</div>
+
+</div>
+
+<!-- partial -->
+ 
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4704501585981299"
+     crossorigin="anonymous"></script>
+
+<script>
+	document.addEventListener('contextmenu', function (e) {
+    e.preventDefault();
+  });
+  
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'F12') {
+      e.preventDefault();
+    }
+    if (e.ctrlKey && e.shiftKey && e.key === 'I') {
+      e.preventDefault();
+    }
+    if (e.ctrlKey && e.key === 'u') {
+      e.preventDefault();
+    }
+  });
+</script>
+<script>
+// --- Lluvia de pétalos ---
+function crearPetalo() {
+    const petalo = document.createElement("img");
+
+    // Puedes cambiar o agregar imágenes aquí
+    const imagenes = [
+        "https://static.vecteezy.com/system/resources/previews/022/478/680/non_2x/pink-flower-petal-free-png.png", // pétalo rosa
+        "https://static.vecteezy.com/system/resources/thumbnails/021/950/170/small/red-petal-of-roses-isolated-on-a-transparent-background-png.png", // pétalo rojo
+        "https://png.pngtree.com/png-vector/20240204/ourmid/pngtree-flower-of-pink-tulip-png-image_11607814.png"  // rosa completa
+            ];
+
+    petalo.src = imagenes[Math.floor(Math.random() * imagenes.length)];
+    petalo.classList.add("petalo");
+
+    const size = Math.random() * 40 + 20;
+    petalo.style.width = size + "px";
+
+    petalo.style.left = Math.random() * window.innerWidth + "px";
+
+    const duration = Math.random() * 5 + 5;
+    petalo.style.animationDuration = duration + "s";
+
+
+    document.body.appendChild(petalo);
+
+    setTimeout(() => petalo.remove(), duration * 1000);
+}
+
+setInterval(crearPetalo, 300);
+</script>
+  
+
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+/* --- Lluvia de pétalos --- */
+.petalo {
+    position: fixed;
+    top: -100px;
+    pointer-events: none;
+    user-select: none;
+    animation: caer linear forwards;
+    z-index: 9999;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
